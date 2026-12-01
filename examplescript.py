@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Examples for computing Darcy–Weisbach friction factor using Clamond's algorithm
+Examples for computing the Darcy-Weisbach friction factor using Didier Clamond's algorithm
 (colebrook_clamond.f_clamond). Focused on District Heating (DH) pipe cases.
 
 Developed on Fri Aug 29 20:21:51 2025
