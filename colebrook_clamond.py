@@ -69,6 +69,8 @@ def f_clamond(R, K=0.0, iters: int = 2):
     f : float or np.ndarray
         Darcy–Weisbach friction factor (same shape as broadcasted R and K).
     """
+    scalar_input = np.isscalar(R) and np.isscalar(K)
+
     R = np.asarray(R, dtype=np.float64)
     K = np.asarray(K, dtype=np.float64)
 
@@ -109,6 +111,6 @@ def f_clamond(R, K=0.0, iters: int = 2):
     f = (_A / F) ** 2
 
     # Return scalar if input was scalar
-    if f.shape == () and np.isscalar(R) and np.isscalar(K):
+    if scalar_input and f.shape == ():
         return float(f)
     return f
