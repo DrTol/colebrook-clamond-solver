@@ -1,22 +1,45 @@
 # -*- coding: utf-8 -*-
 """
-Colebrook friction factor via Clamond's quartic iterations (2008).
+Python/NumPy implementation of Didier Clamond's algorithm for the
+Colebrook equation.
 
-Developed on Fri Aug 29 20:19:22 2025
+IMPORTANT ATTRIBUTION
+---------------------
+The numerical algorithm implemented here was developed and published by
+Didier Clamond. This repository does not claim authorship of Clamond's
+method. It provides a Python/NumPy implementation, input validation,
+vectorized array handling, and engineering-oriented examples.
 
-@author: Dr. Hakan İbrahim Tol
+Primary method reference
+------------------------
+Clamond, D. (2009). Efficient Resolution of the Colebrook Equation.
+Industrial & Engineering Chemistry Research, 48(7), 3665-3671.
+https://doi.org/10.1021/ie801626g
 
+Associated preprint:
+https://arxiv.org/abs/0810.5564
+
+Function
+--------
 f_clamond(R, K=0.0, iters=2)
-- R: Reynolds number (scalar or array), recommended R >= 2300 (turbulent).
-- K: relative roughness epsilon/D (scalar or array, broadcastable with R), K >= 0.
-- iters: number of quartic iterations; 2 achieves ~machine precision in double.
 
-Returns:
-- Darcy–Weisbach friction factor f (same shape as broadcasted R, K).
+Parameters
+----------
+R : Reynolds number, scalar or array.
+    The Colebrook equation is intended for turbulent pipe flow; R >= 2300
+    is therefore recommended for engineering use.
+K : relative roughness epsilon / D, scalar or array.
+iters : number of Clamond quartic refinement iterations.
+    The default is 2, consistent with the high-accuracy implementation
+    described by Clamond.
 
-Reference:
-Clamond, D. "Efficient resolution of the Colebrook equation", arXiv:0810.5564 (2008).
+Returns
+-------
+Darcy-Weisbach friction factor f with the broadcasted shape of R and K.
+A Python float is returned when both inputs are scalar.
 
+Python implementation: Hakan Ibrahim Tol
+Algorithm: Didier Clamond
 """
 
 import numpy as np
@@ -30,7 +53,7 @@ _A  = 1.151292546497022842                  # 0.5*ln(10) used in final mapping
 
 def f_clamond(R, K=0.0, iters: int = 2):
     """
-    Compute Darcy–Weisbach friction factor using Clamond's algorithm (quartic iterations).
+    Compute the Darcy-Weisbach friction factor using Didier Clamond's published algorithm.
 
     Parameters
     ----------
