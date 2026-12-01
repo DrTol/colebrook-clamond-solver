@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use this Python implementation, please cite this repository and
+  Didier Clamond's original publication describing the numerical algorithm.
+title: "Colebrook Equation Solver in Python using Didier Clamond's Algorithm"
+type: software
+authors:
+  - family-names: Tol
+    given-names: Hakan İbrahim
+repository-code: "https://github.com/DrTol/colebrook-clamond-solver"
+license: MIT
+keywords:
+  - Colebrook equation
+  - Clamond algorithm
+  - Darcy-Weisbach friction factor
+  - hydraulic engineering
+  - turbulent pipe flow
+  - district heating
+  - Python
+preferred-citation:
+  type: article
+  title: "Efficient Resolution of the Colebrook Equation"
+  authors:
+    - family-names: Clamond
+      given-names: Didier
+  journal: "Industrial & Engineering Chemistry Research"
+  volume: 48
+  issue: 7
+  start: 3665
+  end: 3671
+  year: 2009
+  doi: "10.1021/ie801626g"
